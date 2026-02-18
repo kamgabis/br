@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Бриф: лендинг для йога-студии</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --line:rgba(15,23,42,.12);
+      --accent:#2563eb;
+      --accent2:#7c3aed;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, "Noto Sans";
+      background: radial-gradient(1100px 700px at 10% -10%, rgba(37,99,235,.08), transparent 60%),
+                  radial-gradient(900px 600px at 100% 0%, rgba(124,58,237,.07), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:22px 16px 56px}
+    header{padding:10px 0 8px}
+    h1{margin:0;font-size:28px;letter-spacing:.2px}
+    .sub{margin:10px 0 0;color:var(--muted);max-width:75ch}
+    .toolbar{
+      margin:16px 0 22px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .btn{
+      appearance:none;border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(15,23,42,.05), rgba(15,23,42,.02));
+      color:var(--text);
+      padding:10px 12px;border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .btn:hover{border-color:rgba(15,23,42,.22)}
+    .btn.primary{
+      background:linear-gradient(180deg, rgba(37,99,235,.12), rgba(37,99,235,.06));
+      border-color:rgba(37,99,235,.35);
+      box-shadow:0 0 0 3px rgba(37,99,235,.10);
+    }
+    .btn.primary:hover{border-color:rgba(37,99,235,.55)}
+    .btn.tg{
+      background:linear-gradient(180deg, rgba(34,158,217,.16), rgba(34,158,217,.08));
+      border-color:rgba(34,158,217,.45);
+      box-shadow:0 0 0 3px rgba(34,158,217,.10);
+    }
+    .btn.tg:hover{border-color:rgba(34,158,217,.65)}
+    .btn.ghost{background:transparent}
+    .hint{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns: 1fr;gap:14px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 12px 30px rgba(15,23,42,.06);
+    }
+    .card h2{margin:0 0 8px;font-size:16px;letter-spacing:.2px}
+    .q{padding:14px 0;border-top:1px solid rgba(15,23,42,.10)}
+    .q:first-of-type{border-top:none;padding-top:8px}
+    label.title{display:block;font-weight:800;margin:0 0 8px}
+    .desc{color:var(--muted);font-size:13px;margin:0 0 10px}
+    .opts{display:grid;gap:8px}
+    .opt{
+      display:flex;gap:10px;align-items:flex-start;
+      padding:10px 10px;border:1px solid rgba(15,23,42,.12);
+      border-radius:14px;background:rgba(15,23,42,.02);
+    }
+    .opt:hover{border-color:rgba(15,23,42,.20)}
+    input[type="radio"], input[type="checkbox"]{
+      margin-top:2px;
+      transform:scale(1.05);
+      accent-color: var(--accent);
+    }
+    textarea, input[type="text"], input[type="url"]{
+      width:100%;
+      border:1px solid rgba(15,23,42,.14);
+      background:#fff;
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      outline:none;
+    }
+    textarea{min-height:86px;resize:vertical}
+    textarea:focus, input:focus{border-color:rgba(37,99,235,.45);box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+    .row{display:grid;grid-template-columns:1fr;gap:10px}
+    .mini{display:grid;gap:10px}
+    .status{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px dashed rgba(15,23,42,.18);
+      color:rgba(15,23,42,.75);
+      font-size:13px;
+      white-space:pre-wrap;
+      background:rgba(15,23,42,.02);
+    }
+    footer{margin-top:18px;color:var(--muted);font-size:12px}
+    .smallline{height:1px;background:rgba(15,23,42,.10);margin:12px 0}
+    .inline{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    }
+    .inline input{max-width:360px}
+    @media (min-width: 820px){
+      .grid{grid-template-columns: 1.3fr .7fr}
+      .row{grid-template-columns: 1fr 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Бриф: лендинг для йога-студии</h1>
+      <p class="sub">
+        Заполните ответы по пунктам — можно коротко. После заполнения нажмите
+        <b>«Отправить в Telegram»</b> и пришлите сообщение в чат.
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <button class="btn tg" id="tgBtn" type="button">Отправить в Telegram</button>
+      <button class="btn primary" id="copyBtn" type="button">Скопировать ответы</button>
+      <button class="btn" id="downloadBtn" type="button">Скачать .txt</button>
+      <button class="btn ghost" id="resetBtn" type="button">Очистить</button>
+      <span class="hint">Telegram откроется с готовым текстом — останется выбрать чат и отправить.</span>
+    </div>
+
+    <div class="grid">
+      <main class="card">
+        <h2>Вопросы</h2>
+
+        <form id="briefForm">
+
+          <div class="q">
+            <label class="title">1) Что именно “продаём” на сайте (главная цель)?</label>
+            <p class="desc">Выберите основной вариант (если нужно — уточните в комментарии).</p>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q1" value="Йога-занятия (запись на занятия/пробное)" /> Йога-занятия (запись на занятия/пробное)</label>
+              <label class="opt"><input type="radio" name="q1" value="Пространство/студию (атмосфера, комьюнити)" /> Пространство/студию (атмосфера, комьюнити)</label>
+              <label class="opt"><input type="radio" name="q1" value="И то, и другое (уточнить приоритет)" /> И то, и другое (уточнить приоритет)</label>
+            </div>
+            <div class="mini" style="margin-top:10px">
+              <input type="text" name="q1_comment" placeholder="Комментарий (если нужно): что в приоритете и почему?" />
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">2) Как сайт должен быть устроен?</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q2" value="Один лендинг: все блоки на одной странице + запись" /> Один лендинг: все блоки на одной странице + запись</label>
+              <label class="opt"><input type="radio" name="q2" value="Главная + отдельные страницы (расписание/тренеры/контакты)" /> Главная + отдельные страницы (расписание/тренеры/контакты)</label>
+              <label class="opt"><input type="radio" name="q2" value="Пока не знаю — предложите лучший вариант" /> Пока не знаю — предложите лучший вариант</label>
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">3) Как вы зарабатываете (монетизация)?</label>
+            <p class="desc">Можно выбрать несколько вариантов.</p>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="q3" value="Разовые занятия" /> Разовые занятия</label>
+              <label class="opt"><input type="checkbox" name="q3" value="Абонементы" /> Абонементы</label>
+              <label class="opt"><input type="checkbox" name="q3" value="Пробное занятие" /> Пробное занятие</label>
+              <label class="opt"><input type="checkbox" name="q3" value="Групповые занятия" /> Групповые занятия</label>
+              <label class="opt"><input type="checkbox" name="q3" value="Персональные занятия" /> Персональные занятия</label>
+              <label class="opt"><input type="checkbox" name="q3" value="Аренда пространства/мероприятия" /> Аренда пространства/мероприятия</label>
+            </div>
+            <div class="mini" style="margin-top:10px">
+              <input type="text" name="q3_other" placeholder="Другое (если есть):" />
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">4) Какой формат записи нужен?</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q4" value="Запись на конкретное занятие из расписания (календарь)" /> Запись на конкретное занятие из расписания (календарь)</label>
+              <label class="opt"><input type="radio" name="q4" value="Просто заявка / оставить номер — менеджер связывается" /> Просто заявка / оставить номер — менеджер связывается</label>
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">5) Какие данные должен вводить клиент при записи?</label>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="q5" value="Имя" /> Имя</label>
+              <label class="opt"><input type="checkbox" name="q5" value="Телефон" /> Телефон</label>
+              <label class="opt"><input type="checkbox" name="q5" value="Email" /> Email</label>
+              <label class="opt"><input type="checkbox" name="q5" value="Комментарий/пожелания" /> Комментарий/пожелания</label>
+            </div>
+            <div class="mini" style="margin-top:10px">
+              <input type="text" name="q5_other" placeholder="Другое (если нужно):" />
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">6) Нужна ли авторизация при записи (подтверждение по SMS/номеру)?</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q6" value="Нет, просто форма (быстрее и проще)" /> Нет, просто форма (быстрее и проще)</label>
+              <label class="opt"><input type="radio" name="q6" value="Да, подтверждение по SMS/номеру" /> Да, подтверждение по SMS/номеру</label>
+              <label class="opt"><input type="radio" name="q6" value="Не знаю — предложите лучший вариант" /> Не знаю — предложите лучший вариант</label>
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">7) Можно ли записывать сразу несколько человек?</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q7" value="Да" /> Да</label>
+              <label class="opt"><input type="radio" name="q7" value="Нет" /> Нет</label>
+              <label class="opt"><input type="radio" name="q7" value="Неважно / потом" /> Неважно / потом</label>
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">8) Зачем мессенджеры (WhatsApp/Telegram) кроме “задать вопрос”?</label>
+            <p class="desc">Можно выбрать несколько вариантов.</p>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="q8" value="Только для вопросов" /> Только для вопросов</label>
+              <label class="opt"><input type="checkbox" name="q8" value="Запись через чат (вместо формы)" /> Запись через чат (вместо формы)</label>
+              <label class="opt"><input type="checkbox" name="q8" value="Перенос/отмена/уточнение деталей" /> Перенос/отмена/уточнение деталей</label>
+              <label class="opt"><input type="checkbox" name="q8" value="Адрес/как пройти/подготовка" /> Адрес/как пройти/подготовка</label>
+              <label class="opt"><input type="checkbox" name="q8" value="Напоминания/инструкции" /> Напоминания/инструкции</label>
+            </div>
+            <div class="mini" style="margin-top:10px">
+              <input type="text" name="q8_other" placeholder="Другое (если нужно):" />
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">9) Как должна выглядеть интеграция мессенджеров на сайте?</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q9" value="Просто кнопки/ссылки на WhatsApp/Telegram" /> Просто кнопки/ссылки на WhatsApp/Telegram</label>
+              <label class="opt"><input type="radio" name="q9" value="Виджет/чат прямо на сайте" /> Виджет/чат прямо на сайте</label>
+              <label class="opt"><input type="radio" name="q9" value="Не знаю — предложите лучший вариант" /> Не знаю — предложите лучший вариант</label>
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">10) Что именно должно быть в админке?</label>
+            <p class="desc">Можно выбрать несколько вариантов.</p>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="q10" value="Просмотр заявок/записавшихся" /> Просмотр заявок/записавшихся</label>
+              <label class="opt"><input type="checkbox" name="q10" value="Добавление/редактирование занятий (расписание)" /> Добавление/редактирование занятий (расписание)</label>
+              <label class="opt"><input type="checkbox" name="q10" value="Управление тренерами (фото/описание)" /> Управление тренерами (фото/описание)</label>
+              <label class="opt"><input type="checkbox" name="q10" value="Управление направлениями/услугами" /> Управление направлениями/услугами</label>
+              <label class="opt"><input type="checkbox" name="q10" value="Экспорт в таблицу (Excel/Google Sheets)" /> Экспорт в таблицу (Excel/Google Sheets)</label>
+            </div>
+            <div class="mini" style="margin-top:10px">
+              <input type="text" name="q10_other" placeholder="Другое (если нужно):" />
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">11) Нужна ли авторизация в админку?</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q11" value="Да, логин/пароль" /> Да, логин/пароль</label>
+              <label class="opt"><input type="radio" name="q11" value="Нет, доступ по ссылке (нежелательно, но возможно)" /> Нет, доступ по ссылке (нежелательно, но возможно)</label>
+              <label class="opt"><input type="radio" name="q11" value="Не знаю — предложите лучший вариант" /> Не знаю — предложите лучший вариант</label>
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">12) Правильно ли мы понимаем состав работ сейчас?</label>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q12" value="Да: сайт (лендинг) + запись + мессенджеры + простая админка" /> Да: сайт (лендинг) + запись + мессенджеры + простая админка</label>
+              <label class="opt"><input type="radio" name="q12" value="Нужно ещё что-то (уточнить ниже)" /> Нужно ещё что-то (уточнить ниже)</label>
+            </div>
+            <div class="mini" style="margin-top:10px">
+              <textarea name="q12_more" placeholder="Если нужно ещё что-то — напишите: (например: онлайн-оплата, личный кабинет, рассылки, подарочные сертификаты и т.п.)"></textarea>
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">Дополнительно (очень поможет)</label>
+            <div class="row">
+              <div>
+                <p class="desc">Фирменный стиль / тексты</p>
+                <textarea name="extras_brand" placeholder="Есть ли логотип/цвета/шрифты? Есть ли тексты/материалы из соцсетей? (ссылки можно сюда)"></textarea>
+              </div>
+              <div>
+                <p class="desc">Фото/видео</p>
+                <textarea name="extras_media" placeholder="Есть ли фото зала/тренеров/занятий? Качество (проф/телефон)? Где лежат? (ссылка)"></textarea>
+              </div>
+            </div>
+            <div class="mini" style="margin-top:10px">
+              <input type="url" name="extras_refs" placeholder="Референсы (ссылки на сайты/стили, которые нравятся):" />
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="title">Контакты для сайта</label>
+            <div class="row">
+              <input type="text" name="contact_city" placeholder="Город / район (если нужно)" />
+              <input type="text" name="contact_address" placeholder="Адрес студии (если есть)" />
+            </div>
+            <div class="row" style="margin-top:10px">
+              <input type="text" name="contact_phone" placeholder="Телефон" />
+              <input type="text" name="contact_messengers" placeholder="WhatsApp/Telegram (ник/номер/ссылка)" />
+            </div>
+
+            <div class="smallline"></div>
+
+            <div class="inline">
+              <input type="text" id="tgUser" placeholder="(опционально) ваш Telegram @username без @" />
+              <span class="hint">Если указать @username, кнопка отправит сразу в ваш диалог. Иначе откроется окно “Поделиться”.</span>
+            </div>
+          </div>
+
+        </form>
+      </main>
+
+      <aside class="card">
+        <h2>Готовый текст ответа</h2>
+        <p class="desc">Это то, что вы отправите в Telegram.</p>
+        <div class="status" id="output">Заполните форму слева — тут появится текст.</div>
+        <footer>
+          Совет: можно отвечать коротко. Если чего-то нет — пишите “нет” или “пока не знаем”.
+        </footer>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('briefForm');
+    const output = document.getElementById('output');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const tgBtn = document.getElementById('tgBtn');
+    const tgUser = document.getElementById('tgUser');
+
+    function getRadio(name){
+      const el = form.querySelector(`input[type="radio"][name="${name}"]:checked`);
+      return el ? el.value : "";
+    }
+    function getChecks(name){
+      return Array.from(form.querySelectorAll(`input[type="checkbox"][name="${name}"]:checked`)).map(x=>x.value);
+    }
+    function getVal(name){
+      const el = form.querySelector(`[name="${name}"]`);
+      return el ? (el.value || "").trim() : "";
+    }
+    function line(n, text){
+      return `${n}) ${text}`.trim();
+    }
+
+    function buildText(){
+      const q1 = getRadio("q1");
+      const q1c = getVal("q1_comment");
+      const q2 = getRadio("q2");
+      const q3 = getChecks("q3");
+      const q3o = getVal("q3_other");
+      const q4 = getRadio("q4");
+      const q5 = getChecks("q5");
+      const q5o = getVal("q5_other");
+      const q6 = getRadio("q6");
+      const q7 = getRadio("q7");
+      const q8 = getChecks("q8");
+      const q8o = getVal("q8_other");
+      const q9 = getRadio("q9");
+      const q10 = getChecks("q10");
+      const q10o = getVal("q10_other");
+      const q11 = getRadio("q11");
+      const q12 = getRadio("q12");
+      const q12m = getVal("q12_more");
+
+      const extrasBrand = getVal("extras_brand");
+      const extrasMedia = getVal("extras_media");
+      const extrasRefs = getVal("extras_refs");
+
+      const city = getVal("contact_city");
+      const addr = getVal("contact_address");
+      const phone = getVal("contact_phone");
+      const mess = getVal("contact_messengers");
+
+      const blocks = [];
+
+      blocks.push("БРИФ: ЛЕНДИНГ ДЛЯ ЙОГА-СТУДИИ");
+      blocks.push("—".repeat(34));
+
+      blocks.push(line(1, q1 ? q1 + (q1c ? ` — Комментарий: ${q1c}` : "") : "—"));
+      blocks.push(line(2, q2 || "—"));
+
+      const monet = [...q3];
+      if (q3o) monet.push(q3o);
+      blocks.push(line(3, monet.length ? monet.join(", ") : "—"));
+
+      blocks.push("");
+      blocks.push("Запись / календарь");
+      blocks.push(line(4, q4 || "—"));
+
+      const clientData = [...q5];
+      if (q5o) clientData.push(q5o);
+      blocks.push(line(5, clientData.length ? clientData.join(", ") : "—"));
+      blocks.push(line(6, q6 || "—"));
+      blocks.push(line(7, q7 || "—"));
+
+      blocks.push("");
+      blocks.push("Мессенджеры");
+      const msgPurpose = [...q8];
+      if (q8o) msgPurpose.push(q8o);
+      blocks.push(line(8, msgPurpose.length ? msgPurpose.join(", ") : "—"));
+      blocks.push(line(9, q9 || "—"));
+
+      blocks.push("");
+      blocks.push("Админка");
+      const admin = [...q10];
+      if (q10o) admin.push(q10o);
+      blocks.push(line(10, admin.length ? admin.join(", ") : "—"));
+      blocks.push(line(11, q11 || "—"));
+
+      blocks.push("");
+      blocks.push("Состав работ сейчас");
+      blocks.push(line(12, q12 || "—"));
+      if (q12m) blocks.push(`   Дополнительно: ${q12m}`);
+
+      blocks.push("");
+      blocks.push("Материалы / контент");
+      blocks.push(`• Фирменный стиль/тексты: ${extrasBrand || "—"}`);
+      blocks.push(`• Фото/видео: ${extrasMedia || "—"}`);
+      blocks.push(`• Референсы: ${extrasRefs || "—"}`);
+
+      blocks.push("");
+      blocks.push("Контакты для сайта");
+      blocks.push(`• Город/район: ${city || "—"}`);
+      blocks.push(`• Адрес: ${addr || "—"}`);
+      blocks.push(`• Телефон: ${phone || "—"}`);
+      blocks.push(`• Мессенджеры: ${mess || "—"}`);
+
+      return blocks.join("\n");
+    }
+
+    function refresh(){
+      const text = buildText();
+      output.textContent = text.trim() ? text : "Заполните форму слева — тут появится текст.";
+    }
+
+    form.addEventListener('input', refresh);
+
+    copyBtn.addEventListener('click', async () => {
+      const text = buildText();
+      try{
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "Скопировано ✓";
+        setTimeout(()=>copyBtn.textContent="Скопировать ответы", 1400);
+      }catch(e){
+        alert("Не удалось скопировать автоматически. Выделите текст справа и скопируйте вручную.");
+      }
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const text = buildText();
+      const blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = "brief-yoga-studio.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      if(confirm("Очистить все ответы?")){
+        form.reset();
+        refresh();
+      }
+    });
+
+    // Telegram send:
+    // 1) If @username provided -> open direct chat with prefilled text:
+    //    https://t.me/username?text=...
+    // 2) Otherwise -> open Telegram share UI:
+    //    https://t.me/share/url?url=&text=...
+    tgBtn.addEventListener('click', () => {
+      const text = buildText();
+      const encoded = encodeURIComponent(text);
+      const user = (tgUser.value || "").trim().replace(/^@/,"");
+
+      let url;
+      if (user){
+        url = `https://t.me/${encodeURIComponent(user)}?text=${encoded}`;
+      } else {
+        url = `https://t.me/share/url?url=&text=${encoded}`;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    refresh();
+  </script>
+</body>
+</html>
